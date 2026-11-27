@@ -23,8 +23,8 @@ android {
         applicationId = "com.github.premnirmal.textpad"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 200003
-        versionName = "2.00.003"
+        versionCode = 200004
+        versionName = "2.00.004"
     }
     packaging {
         resources {

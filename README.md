@@ -60,12 +60,16 @@ between **Android** and **iOS**.
 ## Home screen widget
 
 Both platforms ship a home screen widget that displays the current note using the
-same Material 3 surface/on-surface colors and text sizes as the app.
+same Material 3 surface/on-surface colors and body text size as the app.
 
 * **Android** (`app/src/main/kotlin/.../widget`): a [Jetpack Glance] `GlanceAppWidget`
   (`TextPadWidget`) reads the cached note from the default `SharedPreferences` and is
   hosted by `TextPadWidgetReceiver`. The app flushes the current editor text when it
-  stops, then refreshes the widget after that latest note is persisted.
+  stops, then refreshes the widget after that latest note is persisted. A compact
+  header keeps more space available for the note. Active widget sessions observe
+  saved-note changes so refreshes do not keep displaying an older snapshot.
+  Widget taps reuse the existing editor activity, so Back cannot return to an older
+  editor instance and overwrite the latest edits.
 * **iOS** (`iosApp/TextPadWidget`): a WidgetKit extension reads the note from the shared
   App Group defaults. The main app and the widget both declare the
   `group.com.github.premnirmal.textpad` App Group, and the app reloads widget timelines
